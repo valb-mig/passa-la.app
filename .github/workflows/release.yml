@@ -34,7 +34,14 @@ jobs:
         run: pnpm test
 
       - name: Dados das linhas
-        run: pnpm data
+        run: |
+          if ! pnpm data; then
+            echo "Feed do Grande Recife fora do alcance, APK com a rede do release data." >> "$GITHUB_STEP_SUMMARY"
+            mkdir -p dist
+            gh release download data --pattern 'net.*' --dir dist --clobber
+            gunzip -c dist/net.bin.gz > mobile/assets/net.bin
+            jq -c '{feed, built}' dist/net.json > mobile/assets/net.json
+          fi
 
       - name: Versão a partir da tag
         id: version
