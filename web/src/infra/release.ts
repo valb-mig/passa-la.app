@@ -1,6 +1,6 @@
 import { cacheLife } from 'next/cache'
 
-const remote = 'https://github.com/passa-la/app/releases/download/data/net.bin.gz'
+const remote = 'https://github.com/valb-mig/passa-la.app/releases/download/data/net.bin.gz'
 
 export async function pull() {
     'use cache'

@@ -6,7 +6,7 @@ export type Meta = { feed: string; built: string }
 
 const NET = require('../../assets/net.bin')
 const META = require('../../assets/net.json') as Meta
-const REMOTE = 'https://github.com/passa-la/app/releases/download/data'
+const REMOTE = 'https://github.com/valb-mig/passa-la.app/releases/download/data'
 const CHUNK = 65536
 
 const saved = new File(Paths.document, 'net.bin')

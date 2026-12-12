@@ -6,11 +6,11 @@ import { Feed } from '../../src/domain/transit/feed.ts'
 import { Network } from '../../src/domain/transit/network.ts'
 import { Path } from '../../src/domain/transit/path.ts'
 import { encode } from '../../src/data/codec.ts'
+import { AGENT } from '../../src/infra/agent.ts'
 import { Reader } from './reader.ts'
 import { simplify } from './simplify.ts'
 
 const FEED = 'https://www.granderecife.pe.gov.br/gtfs/gtfs.zip'
-const AGENT = 'passa-la/1.0 (+https://github.com/passa-la/app)'
 
 const arg = (name: string, fallback: string) => {
     const i = process.argv.indexOf(`--${name}`)
@@ -19,7 +19,7 @@ const arg = (name: string, fallback: string) => {
 }
 
 const fetchFeed = async (url: string, dir: string): Promise<[string, string | null]> => {
-    const res = await fetch(url, { headers: { 'User-Agent': AGENT } })
+    const res = await fetch(url, { headers: AGENT })
 
     if (!res.ok) {
         throw new Error(`GTFS download failed: ${res.status}`)

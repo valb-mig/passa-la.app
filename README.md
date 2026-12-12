@@ -4,14 +4,14 @@
 
 <p align="center">Quais ônibus passam perto de onde você vai, os horários previstos em cada parada e as linhas diretas entre dois lugares, na Região Metropolitana do Recife: num app Android que funciona sem internet e no site, direto no navegador.</p>
 
-<p align="center"><a href="https://github.com/passa-la/app/actions/workflows/ci.yml"><img src="https://github.com/passa-la/app/actions/workflows/ci.yml/badge.svg" alt="CI"></a></p>
+<p align="center"><a href="https://github.com/valb-mig/passa-la.app/actions/workflows/ci.yml"><img src="https://github.com/valb-mig/passa-la.app/actions/workflows/ci.yml/badge.svg" alt="CI"></a></p>
 
 Sem servidor: a rede inteira (linhas, paradas, trajetos e as 90 mil viagens com horário) vai dentro do app e do
 site, e toda conta roda no aparelho. No app, linhas, horários e favoritas funcionam sem internet.
 
 ## Instalar
 
-Baixe o APK em [releases/latest](https://github.com/passa-la/app/releases/latest/download/passa-la.apk) ou leia o
+Baixe o APK em [releases/latest](https://github.com/valb-mig/passa-la.app/releases/latest/download/passa-la.apk) ou leia o
 QR code com o celular. O Android pode pedir pra permitir a instalação de fontes desconhecidas.
 
 <img src="docs/apk.png" alt="QR code do APK" width="180">
