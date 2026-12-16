@@ -125,3 +125,7 @@ As decisões de arquitetura estão no [ADR](ADR.md).
 ## Créditos
 
 Linhas: Grande Recife Consórcio de Transporte.
+
+## License
+
+[MIT](LICENSE). Os ícones em `web/vendor/lucide/` são do [Lucide](https://lucide.dev), ISC.
