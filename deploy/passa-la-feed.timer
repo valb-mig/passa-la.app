@@ -1,0 +1,10 @@
+[Unit]
+Description=passa lá?, confere o GTFS todo dia
+
+[Timer]
+OnCalendar=*-*-* 13:00
+Persistent=true
+RandomizedDelaySec=15min
+
+[Install]
+WantedBy=timers.target

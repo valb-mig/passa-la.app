@@ -1,0 +1,11 @@
+[Unit]
+Description=passa lá?, GTFS do Grande Recife no release data
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/share/passa-la/feed.sh
+SyslogIdentifier=passa-la-feed
+NoNewPrivileges=yes
+UMask=0077

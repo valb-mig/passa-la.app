@@ -39,4 +39,4 @@ pnpm --filter web dev
 
 ## License
 
-[MIT](LICENSE). Os ícones em `vendor/lucide/` são do [Lucide](https://lucide.dev), ISC.
+[MIT](../LICENSE). Os ícones em `vendor/lucide/` são do [Lucide](https://lucide.dev), ISC.

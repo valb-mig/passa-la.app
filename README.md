@@ -40,13 +40,16 @@ favoritas e avisos com a aba aberta.
 
 ## Arquitetura
 
-O GitHub Actions gera a rede toda semana e publica no release `data`. O app baixa dali; o site embute a rede no
-build e o navegador faz as contas.
+Uma máquina no Brasil confere o GTFS todo dia e, quando ele muda, sobe o zip no release `data`; o GitHub Actions gera
+a rede a partir dele e publica no mesmo release. O app baixa dali; o site embute a rede no build e o navegador faz as
+contas.
 
 ```mermaid
 flowchart LR
-  gtfs[GTFS<br/>Grande Recife] -->|HTTP| gen[Gerador<br/>core/tools/gtfs]
-  gen -->|net.bin.gz| rel[(Release data<br/>GitHub)]
+  gtfs[GTFS<br/>Grande Recife] -->|HTTP, 1x por dia| pc[Coletor<br/>systemd, no Brasil]
+  pc -->|gtfs.zip| rel[(Release data<br/>GitHub)]
+  rel -->|gtfs.zip| gen[Gerador<br/>GitHub Actions]
+  gen -->|net.bin.gz| rel
   rel -->|HTTP, 1x por dia| app[App Android<br/>Expo]
   rel -->|HTTP, no build| web[Site<br/>Next.js]
   web -->|net.bin.gz| nav[Navegador<br/>motor do core]
@@ -91,8 +94,17 @@ ninja, que dispara um compilador por núcleo (mais dois) e sem esse limite pode 
 | Action | Quando | O que faz |
 | --- | --- | --- |
 | `ci.yml` | cada push na main e pull request | TypeScript e lint, testes e build do site |
-| `data.yml` | toda segunda, 04:00 do Recife (ou na mão) | gera a rede e, se o feed mudou, publica `net.bin.gz` e `net.json` no release `data` |
+| `data.yml` | o coletor sobe um GTFS novo (ou na mão) | gera a rede do `gtfs.zip` do release `data` e, se mudou, publica `net.bin.gz` e `net.json` ali |
 | `release.yml` | tag `v*` | gera a rede, compila o APK assinado (arm64 e armv7) e publica o release |
+
+O site do Grande Recife não aceita conexão dos runners do GitHub, então quem baixa o GTFS é um timer do systemd numa
+máquina no Brasil, com o `gh` autenticado:
+
+```sh
+deploy/install.sh                                # instala e liga o timer, todo dia às 13:00
+systemctl --user start passa-la-feed.service     # confere agora
+journalctl --user -u passa-la-feed               # o que ele fez
+```
 
 A chave de assinatura fica nos secrets do repositório (`ANDROID_KEYSTORE`, `ANDROID_KEYSTORE_PASSWORD`,
 `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`). Sem ela não dá pra publicar uma atualização que instale por cima
@@ -105,6 +117,7 @@ core/          @passa-la/core: domain, cases, data, Photon e OSRM, gerador do GT
 hooks/         @passa-la/hooks: hooks de React que o app e o site dividem
 mobile/        app Android (Expo): telas, ui e infra do aparelho
 web/           site (Next.js): landing e busca no navegador
+deploy/        coletor do GTFS: script, timer do systemd e instalador
 ```
 
 As decisões de arquitetura estão no [ADR](ADR.md).
@@ -112,3 +125,7 @@ As decisões de arquitetura estão no [ADR](ADR.md).
 ## Créditos
 
 Linhas: Grande Recife Consórcio de Transporte.
+
+## License
+
+[MIT](LICENSE). Os ícones em `web/vendor/lucide/` são do [Lucide](https://lucide.dev), ISC.
