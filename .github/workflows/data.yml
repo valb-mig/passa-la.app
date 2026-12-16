@@ -1,8 +1,6 @@
 name: Dados das linhas
 
 on:
-  schedule:
-    - cron: '0 7 * * 1'
   workflow_dispatch:
     inputs:
       force:
@@ -19,7 +17,7 @@ permissions:
 
 jobs:
   data:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       GH_TOKEN: ${{ github.token }}
@@ -36,7 +34,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
 
       - name: Gerar os dados a partir do GTFS
-        run: pnpm data
+        run: pnpm data --url "https://github.com/$GITHUB_REPOSITORY/releases/download/data/gtfs.zip"
 
       - name: Comparar com os dados publicados
         id: diff

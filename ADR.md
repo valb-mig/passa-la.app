@@ -69,3 +69,17 @@ O `maplibre-gl` 6 em ESM cria o worker a partir de `maplibre-gl-worker.mjs`, rel
 ### Consequências
 
 Sem script de cópia nem arquivo duplicado em `public/`: o worker sempre bate com a versão instalada do `maplibre-gl`.
+
+## ADR-006: GTFS coletado por uma máquina no Brasil
+
+### Contexto
+
+O site do Grande Recife parou de aceitar conexão dos runners do GitHub: desde 30/11/2026 o job semanal e a esteira do APK terminam em `ConnectTimeoutError`, enquanto do Brasil o mesmo endereço responde na hora. O espelho do Mobility Database (`mdb-3704`) responde de qualquer lugar, mas em 16/12/2026 ainda estava no feed de 23/11, com o oficial já em 14/12.
+
+### Decisão
+
+Um timer do systemd (`deploy/`) confere o feed todo dia pelo ETag. Quando ele muda, sobe o `gtfs.zip` no release `data` e dispara o `data.yml`, que gera a rede a partir dessa cópia. O workflow não tem mais agenda própria. Um runner próprio foi descartado: num repositório público, um pull request de fora poderia rodar código na máquina.
+
+### Consequências
+
+A máquina só precisa de `curl`, `unzip` e `gh`; o gerador, os testes e a publicação continuam no Actions. Com ela desligada a rede não atualiza, e o timer confere assim que ela liga (`Persistent`). Se o site voltar a aceitar os runners, basta devolver a agenda ao `data.yml` e tirar o `--url`.
